@@ -3,7 +3,9 @@ using MCP_CampusApp.Tools;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddSingleton<IRiseApiClient, FakeRiseApiClient>();
+// HttpClient that always talks to Campus App.
+builder.Services.AddHttpClient<IRiseApiClient, RiseApiClient>(client =>
+    client.BaseAddress = new Uri("https://localhost:5001"));
 
 builder.Services
     .AddMcpServer()

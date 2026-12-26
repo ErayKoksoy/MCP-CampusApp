@@ -1,10 +1,11 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>MCP_CampusApp</RootNamespace>
+    <UserSecretsId>19cbf40b-1d4e-4260-9237-726ff5fd90b5</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
