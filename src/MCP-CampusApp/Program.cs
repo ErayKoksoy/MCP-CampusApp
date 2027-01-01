@@ -5,6 +5,9 @@ using ModelContextProtocol.AspNetCore.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Lets our client read the incoming request, where the user's token is.
+builder.Services.AddHttpContextAccessor();
+
 // HttpClient that always talks to Campus App.
 builder.Services.AddHttpClient<IRiseApiClient, RiseApiClient>(client =>
     client.BaseAddress = new Uri("https://localhost:5001"));
@@ -26,7 +29,7 @@ builder.Services
     })
     .AddMcp(options => options.ResourceMetadata = new()
     {
-        AuthorizationServers = { "https://localhost:5001" }
+        AuthorizationServers = { "https://localhost:5001/" }
     });
 
 builder.Services.AddAuthorization();

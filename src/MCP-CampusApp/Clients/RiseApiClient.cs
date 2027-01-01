@@ -1,19 +1,21 @@
 using System.Net;
 using System.Net.Http.Headers;
+using System.Text.Json.Serialization;
 using MCP_CampusApp.Models;
 using ModelContextProtocol;
 
 namespace MCP_CampusApp.Clients;
 
-public sealed class RiseApiClient(HttpClient http, IConfiguration config) : IRiseApiClient
+public sealed class RiseApiClient(HttpClient http, IConfiguration config,
+    IHttpContextAccessor context) : IRiseApiClient
 {
     public async Task<NextLesson> GetNextLessonAsync(CancellationToken ct)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, "/api/lessons/next");
 
-        // Temporary: we paste the token in by hand until real login is in place.
+        // Use a token that was swapped just for Campus App.
         request.Headers.Authorization =
-            new AuthenticationHeaderValue("Bearer", config["Rise:AccessToken"]);
+            new AuthenticationHeaderValue("Bearer", await ExchangeTokenAsync(ct));
 
         using var response = await http.SendAsync(request, ct);
 
@@ -35,6 +37,33 @@ public sealed class RiseApiClient(HttpClient http, IConfiguration config) : IRis
             lesson.TeacherNames,
             IsTestData: false);
     }
+
+    // Swap the user's token for one we can use on Campus App.
+    private async Task<string> ExchangeTokenAsync(CancellationToken ct)
+    {
+        // The token the MCP client sent us. JwtBearer already checked it.
+        var header = context.HttpContext!.Request.Headers.Authorization.ToString();
+        var userToken = AuthenticationHeaderValue.Parse(header).Parameter!;
+
+        using var form = new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["grant_type"] = "urn:ietf:params:oauth:grant-type:token-exchange",
+            ["client_id"] = "http://localhost:5100/mcp",
+            ["client_secret"] = config["Rise:ClientSecret"]!,
+            ["subject_token"] = userToken,
+            ["subject_token_type"] = "urn:ietf:params:oauth:token-type:access_token"
+        });
+
+        using var response = await http.PostAsync("/connect/token", form, ct);
+        if (!response.IsSuccessStatusCode)
+            throw new McpException("Could not get a token for Campus App. Please sign in again.");
+
+        var body = await response.Content.ReadFromJsonAsync<TokenResponse>(ct);
+        return body!.AccessToken;
+    }
+
+    private sealed record TokenResponse(
+        [property: JsonPropertyName("access_token")] string AccessToken);
 
     // Only the fields we need from the API response.
     private sealed record ApiResult(ApiValue Value);
