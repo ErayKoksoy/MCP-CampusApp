@@ -30,7 +30,9 @@ builder.Services
     })
     .AddMcp(options => options.ResourceMetadata = new()
     {
-        AuthorizationServers = { CampusSettings.CampusApp + "/" }
+        AuthorizationServers = { CampusSettings.CampusApp + "/" },
+        // Tell clients which right to ask for.
+        ScopesSupported = { CampusSettings.LessonsRead }
     });
 
 builder.Services.AddAuthorization();
