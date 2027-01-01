@@ -47,7 +47,7 @@ public sealed class RiseApiClient(HttpClient http, IConfiguration config,
         using var form = new FormUrlEncodedContent(new Dictionary<string, string>
         {
             ["grant_type"] = "urn:ietf:params:oauth:grant-type:token-exchange",
-            ["client_id"] = "http://localhost:5100/mcp",
+            ["client_id"] = CampusSettings.McpServer,
             ["client_secret"] = config["Rise:ClientSecret"]!,
             ["subject_token"] = userToken,
             ["subject_token_type"] = "urn:ietf:params:oauth:token-type:access_token"

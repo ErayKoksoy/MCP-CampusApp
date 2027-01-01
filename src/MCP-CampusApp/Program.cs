@@ -1,3 +1,4 @@
+using MCP_CampusApp;
 using MCP_CampusApp.Clients;
 using MCP_CampusApp.Tools;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -10,7 +11,7 @@ builder.Services.AddHttpContextAccessor();
 
 // HttpClient that always talks to Campus App.
 builder.Services.AddHttpClient<IRiseApiClient, RiseApiClient>(client =>
-    client.BaseAddress = new Uri("https://localhost:5001"));
+    client.BaseAddress = new Uri(CampusSettings.CampusApp));
 
 // Check tokens from Campus App, and tell MCP clients where to sign in.
 builder.Services
@@ -22,14 +23,14 @@ builder.Services
     .AddJwtBearer(options =>
     {
         // Campus App tells us which key it signs with.
-        options.Authority = "https://localhost:5001";
+        options.Authority = CampusSettings.CampusApp;
         // Only accept access tokens meant for us.
-        options.TokenValidationParameters.ValidAudience = "http://localhost:5100/mcp";
+        options.TokenValidationParameters.ValidAudience = CampusSettings.McpServer;
         options.TokenValidationParameters.ValidTypes = ["at+jwt"];
     })
     .AddMcp(options => options.ResourceMetadata = new()
     {
-        AuthorizationServers = { "https://localhost:5001/" }
+        AuthorizationServers = { CampusSettings.CampusApp + "/" }
     });
 
 builder.Services.AddAuthorization();

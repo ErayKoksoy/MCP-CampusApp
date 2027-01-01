@@ -1,0 +1,8 @@
+namespace MCP_CampusApp;
+
+// Where Campus App and this server live.
+public static class CampusSettings
+{
+    public const string CampusApp = "https://localhost:5001";
+    public const string McpServer = "http://localhost:5100/mcp";
+}
