@@ -27,6 +27,8 @@ builder.Services
         // Only accept access tokens meant for us.
         options.TokenValidationParameters.ValidAudience = CampusSettings.McpServer;
         options.TokenValidationParameters.ValidTypes = ["at+jwt"];
+        // Default is 5 minutes of slack, too much for a 5 minute token.
+        options.TokenValidationParameters.ClockSkew = TimeSpan.FromSeconds(30);
     })
     .AddMcp(options => options.ResourceMetadata = new()
     {
