@@ -34,8 +34,7 @@ public sealed class RiseApiClient(HttpClient http, IConfiguration config,
             lesson.End,
             lesson.LessonType,
             lesson.ClassroomDtos.Select(c => $"{c.Name} ({c.Building.Name})").ToList(),
-            lesson.TeacherNames,
-            IsTestData: false);
+            lesson.TeacherNames);
     }
 
     // Swap the user's token for one we can use on Campus App.

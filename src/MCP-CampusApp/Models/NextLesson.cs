@@ -6,5 +6,4 @@ public sealed record NextLesson(
     DateTime End,
     string LessonType,
     IReadOnlyList<string> Classrooms,
-    IReadOnlyList<string> TeacherNames,
-    bool IsTestData);
+    IReadOnlyList<string> TeacherNames);
