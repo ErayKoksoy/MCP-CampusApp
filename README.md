@@ -1,4 +1,4 @@
-# MCP Campus App
+# MCP Server for Campus App
 
 An MCP server that lets an AI client ask questions about [Campus App](https://github.com/ErayKoksoy/CampusApp-for-MCP) on behalf of the signed-in student.
 
