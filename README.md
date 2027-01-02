@@ -6,9 +6,28 @@ An MCP server that lets an AI client ask questions about [Campus App](https://gi
 
 ## Tools
 
+**Student tools** use your own or student-only data and need your permission.
+
 | Tool | What it does |
 |---|---|
 | `get_next_lesson` | Returns the next lesson of the signed-in student: time, classroom and teacher |
+| `get_week_schedule` | Lesson schedule for a whole week |
+| `get_deadlines` | Deadlines of the signed-in student |
+| `get_notifications` | Latest notifications of the signed-in student |
+| `get_absences` | Teachers who are currently absent |
+
+**Campus tools** only show public information.
+
+| Tool | What it does |
+|---|---|
+| `get_menu` | Student restaurants and their menu, with a vegan/veggie filter |
+| `get_events` | Upcoming events |
+| `get_news` | Campus news |
+| `get_campus_info` | Campuses and buildings |
+| `get_departments` | Departments |
+| `get_student_deals` | Student discounts |
+| `get_jobs` | Student jobs, internships and jobs |
+| `get_student_clubs` | Student clubs |
 
 ## Getting started
 
@@ -45,7 +64,7 @@ In the Inspector:
 3. Connect, sign in to Campus App and allow access.
 4. Run `get_next_lesson`.
 
-If the consent screen does not mention staying signed in, set the scope to `lessons.read offline_access`.
+If the consent screen does not list every right or staying signed in, set the scope to `lessons.read deadlines.read notifications.read absences.read offline_access`.
 
 ## Security
 
@@ -72,12 +91,12 @@ The AI client gets access on behalf of one student, and only as far as that stud
 ### On the API
 
 - Tokens meant for anything else are refused.
-- Reading lessons with a token requires the `lessons.read` scope.
-- Only the next lesson route accepts tokens.
+- Every kind of student data has its own scope: `lessons.read`, `deadlines.read`, `notifications.read` and `absences.read`.
+- Only the read routes behind these tools accept tokens. Nothing can be changed with a token.
 
 ### Data and token lifetime
 
-- The tool takes no student number as input. The student comes from the token, so one student cannot ask for another's data.
+- No tool takes a student number as input. The student comes from the token, so one student cannot ask for another's data.
 - Access tokens are valid for 5 minutes, refresh tokens for 14 days. The API token gets no refresh token.
 - The account is checked again every time a token is refreshed.
 - This server has no database access.
